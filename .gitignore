@@ -1,0 +1,65 @@
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+**/node_modules/
+**/.venv/
+**/venv/
+**/env/
+
+# PYTHON ARTIFACTS (Cho feature-extraction & object-detection)
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# AI MODELS & VECTOR DATA (Nặng - Không push lên Git)
+# Model weights (YOLO, ResNet, v.v.)
+*.pt
+*.pth
+*.onnx
+*.bin
+*.h5
+*.gguf
+# Vector search indexes (Faiss, v.v.)
+*.faiss
+*.index
+# Thư mục log/kết quả tự động sinh ra khi chạy model
+runs/
+wandb/
+
+# FRONTEND BUILD ARTIFACTS (web/fe - Vite)
+web/fe/dist/
+web/fe/dist-ssr/
+web/fe/.eslintcache
+web/fe/*.local
+
+# BACKEND ARTIFACTS (web/be - Express)
+web/be/logs/
+web/be/uploads/
+web/be/temp/
+
+# TEMPORARY MEDIA FILES (Ảnh/Video test)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.mp3
+# Lưu ý: Nếu có thư mục chứa dataset mẫu dung lượng nhỏ cần push, 
+# hãy dùng rule ! (ví dụ: !dataset_mau/)
+
+# DOCKER DATA (Dữ liệu DB cục bộ - Dùng cho MongoDB/Redis sau này)
+db_data/
+docker_data/
+mongodb_data/
+
+docker-compose.override.yml

@@ -1,0 +1,18 @@
+# Môi trường ảo (uv lưu mặc định vào .venv)
+.venv
+venv
+env
+
+# File rác Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Git & Docker
+.git
+.gitignore
+Dockerfile
+.dockerignore
+.dockerignore

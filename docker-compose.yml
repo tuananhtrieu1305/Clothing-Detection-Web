@@ -1,0 +1,76 @@
+services:
+  # 1. DATABASE: MongoDB (Lưu trữ thông tin sản phẩm thời trang)
+  mongodb:
+    image: mongo:6.0
+    container_name: fashion_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - db_data:/data/db # Lưu trữ dữ liệu vật lý tránh mất data khi tắt container
+    restart: always
+
+  # 2. AI SERVICE 1: Feature Extraction (Trích xuất đặc trưng với ResNet50)
+  feature-extraction:
+    build: ./feature-extraction
+    container_name: fashion_feature_ext
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./feature-extraction:/app
+      - /app/.venv
+    env_file:
+      - .env
+    # Dùng uv sync để đồng bộ thư viện siêu tốc, sau đó chạy uvicorn
+    command: sh -c "uv sync && uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+
+  # 3. AI SERVICE 2: Object Detection (Nhận diện vật thể với YOLOv8)
+  object-detection:
+    build: ./object-detection
+    container_name: fashion_object_det
+    ports:
+      - "8001:8001" # Chạy ở port 8001 để không đụng với Feature Extraction
+    volumes:
+      - ./object-detection:/app
+      - /app/.venv
+    env_file:
+      - .env
+    command: sh -c "uv sync && uv run uvicorn main:app --host 0.0.0.0 --port 8001 --reload"
+
+  # 4. BACKEND: Node.js (Express - Quản lý API và kết nối Database)
+  backend-node:
+    build: ./web/be
+    container_name: fashion_backend
+    restart: always
+    ports:
+      - "5050:5000"
+    env_file:
+      - .env
+    depends_on:
+      - mongodb
+    volumes:
+      - ./web/be:/app
+      - /app/node_modules # Ngăn Docker ghi đè node_modules từ local vào container
+    command: sh -c "npm install && npm run dev"
+
+  # 5. FRONTEND: React (Vite - Giao diện người dùng)
+  frontend:
+    build: ./web/fe
+    container_name: fashion_frontend
+    ports:
+      - "5173:5173"
+    env_file:
+      - .env
+    environment:
+      # Cấu hình biến môi trường để Frontend biết đường gọi API
+      - VITE_NODE_API_URL=http://localhost:5000
+      - VITE_FEATURE_API_URL=http://localhost:8000
+      - VITE_DETECTION_API_URL=http://localhost:8001
+    volumes:
+      - ./web/fe:/app
+      - /app/node_modules
+    stdin_open: true
+    command: sh -c "npm install && npm run dev"
+
+# Khai báo volume dùng chung
+volumes:
+  db_data:
