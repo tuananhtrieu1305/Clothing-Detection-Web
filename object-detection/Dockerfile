@@ -23,6 +23,5 @@ COPY . .
 
 EXPOSE 8001
 
-# 5. Dùng `uv run` để chạy uvicorn (nó sẽ tự động tìm vào .venv bên trong container)
-# (Đổi main:app thành app.main:app nếu file main.py của bạn nằm trong thư mục con /app)
-CMD ["uv", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+# 5. Entry point: api.py chứa FastAPI app, chạy trên port 8001
+CMD ["uv", "run", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8001"]

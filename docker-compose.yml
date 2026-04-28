@@ -34,7 +34,7 @@ services:
       - /app/.venv
     env_file:
       - .env
-    command: sh -c "uv sync && uv run uvicorn main:app --host 0.0.0.0 --port 8001 --reload"
+    command: sh -c "uv sync && uv run uvicorn api:app --host 0.0.0.0 --port 8001 --reload"
 
   # 4. BACKEND: Node.js (Express - Quản lý API và kết nối Database)
   backend-node:
